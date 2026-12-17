@@ -1,5 +1,5 @@
 
-import Homepage from "../models/Homepage.js";
+import Homepage from "../models/HomePage.js";
 
 const DEFAULT_HOMEPAGE = {
   key: "main",
