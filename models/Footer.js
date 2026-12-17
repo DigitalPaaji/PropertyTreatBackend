@@ -1,4 +1,3 @@
-
 import mongoose from "mongoose";
 
 const quickLinkSchema = new mongoose.Schema(
@@ -13,7 +12,12 @@ const quickLinkSchema = new mongoose.Schema(
 
 const socialLinkSchema = new mongoose.Schema(
   {
-    platform: { type: String, required: true, trim: true, lowercase: true },
+    platform: {
+      type: String,
+      required: true,
+      trim: true,
+      lowercase: true,
+    },
     label: { type: String, default: "" },
     url: { type: String, required: true, trim: true },
     enabled: { type: Boolean, default: true },
@@ -28,9 +32,6 @@ const footerSchema = new mongoose.Schema(
       default: "main",
       unique: true,
     },
-
-    logo: { type: String, default: "/logo-cream.png" },
-    backgroundImage: { type: String, default: "/images/hero-1.webp" },
 
     brandDescription: { type: String, default: "" },
     tagline: { type: [String], default: [] },
@@ -51,12 +52,6 @@ const footerSchema = new mongoose.Schema(
       default: [],
     },
 
-    copyright: {
-      type: String,
-      default: "Property Treat Canada. All rights reserved.",
-    },
-
-    showBackToTop: { type: Boolean, default: true },
     enabled: { type: Boolean, default: true },
   },
   { timestamps: true }

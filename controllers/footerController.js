@@ -1,26 +1,26 @@
-
 import Footer from "../models/Footer.js";
 
 const DEFAULT_FOOTER = {
   key: "main",
-  logo: "/logo-cream.png",
-  backgroundImage: "/images/hero-1.webp",
+
   brandDescription:
-    "Smart Property Solutions for residential and commercial spaces.",
+    "Smart Property Solutions for residential and commercial spaces. We bring protection, security, style and automation together under one roof.",
+
   tagline: ["Protect", "Secure", "Style", "Automate"],
+
   quickLinks: [
     { label: "Home", href: "/", order: 1 },
     { label: "About", href: "/about", order: 2 },
     { label: "Contact", href: "/contact", order: 3 },
   ],
+
   contact: {
     location: "Canada",
     phone: "",
     email: "",
   },
+
   socialLinks: [],
-  copyright: "Property Treat Canada. All rights reserved.",
-  showBackToTop: true,
   enabled: true,
 };
 
@@ -72,13 +72,28 @@ export const getAdminFooter = async (req, res) => {
 
 export const updateFooter = async (req, res) => {
   try {
-    const payload = { ...req.body };
+    const {
+      brandDescription,
+      tagline,
+      quickLinks,
+      contact,
+      socialLinks,
+      enabled,
+    } = req.body;
 
-    delete payload._id;
-    delete payload.__v;
-    delete payload.key;
-    delete payload.createdAt;
-    delete payload.updatedAt;
+    const payload = {
+      brandDescription,
+      tagline,
+      quickLinks,
+      contact,
+      socialLinks,
+      enabled,
+    };
+
+    // Remove undefined fields so partial updates remain safe.
+    Object.keys(payload).forEach((key) => {
+      if (payload[key] === undefined) delete payload[key];
+    });
 
     const footer = await Footer.findOneAndUpdate(
       { key: "main" },

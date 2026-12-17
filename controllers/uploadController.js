@@ -33,6 +33,9 @@ export const uploadAdminImages = async (req, res) => {
       const filename = `${randomUUID()}.webp`;
       const outputPath = path.join(uploadDirectory, filename);
 
+      // Track the file before conversion so partial files are also cleaned up.
+      savedFiles.push({ filename, outputPath });
+
       await sharp(file.buffer)
         .rotate()
         .webp({
@@ -42,14 +45,15 @@ export const uploadAdminImages = async (req, res) => {
         })
         .toFile(outputPath);
 
-      savedFiles.push({
+      const stats = await fs.stat(outputPath);
+
+      savedFiles[savedFiles.length - 1] = {
         filename,
-        url: `/uploads/${filename}`,
-        size: (await fs.stat(outputPath)).size,
+        outputPath,
+        size: stats.size,
         width: metadata.width,
         height: metadata.height,
-        format: "webp",
-      });
+      };
     }
 
     const baseUrl = (
@@ -58,8 +62,12 @@ export const uploadAdminImages = async (req, res) => {
     ).replace(/\/$/, "");
 
     const images = savedFiles.map((file) => ({
-      ...file,
-      url: `${baseUrl}${file.url}`,
+      filename: file.filename,
+      url: `${baseUrl}/uploads/${file.filename}`,
+      size: file.size,
+      width: file.width,
+      height: file.height,
+      format: "webp",
     }));
 
     return res.status(201).json({
@@ -71,10 +79,9 @@ export const uploadAdminImages = async (req, res) => {
       },
     });
   } catch (error) {
-    // Remove files created during an unsuccessful request.
     await Promise.all(
       savedFiles.map((file) =>
-        fs.unlink(path.join(uploadDirectory, file.filename)).catch(() => {})
+        fs.unlink(file.outputPath).catch(() => {})
       )
     );
 

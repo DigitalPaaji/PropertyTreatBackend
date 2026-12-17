@@ -10,15 +10,16 @@ import adminPillarRoutes from "./routes/adminPillarRoutes.js";
 import footerRoutes from "./routes/footerRoutes.js";
 import adminFooterRoutes from "./routes/adminFooterRoutes.js";
 import connectDB from "./config/db.js";
-
+import contactRoutes from "./routes/contactRoutes.js";
 import serviceRoutes from "./routes/serviceRoutes.js";
 import pillarRoutes from "./routes/pillarRoutes.js";
 import adminAuthRoutes from "./routes/adminAuthRoutes.js";
-
+import homepageRoutes from "./routes/homepageRoutes.js";
+import adminHomepageRoutes from "./routes/adminHomepageRoutes.js";
 
 import path from "path";
 import adminUploadRoutes from "./routes/adminUploadRoutes.js";
-
+import aboutRoutes from "./routes/aboutRoutes.js";
 
 dotenv.config();
 
@@ -56,6 +57,8 @@ app.use("/api/admin/auth", adminAuthRoutes);
 // Existing public website routes - KEEP THESE
 app.use("/api/services", serviceRoutes);
 app.use("/api/pillars", pillarRoutes);
+app.use("/api/homepage", homepageRoutes);
+app.use("/api/admin/homepage", adminHomepageRoutes);
 
 // New protected admin CRUD routes
 app.use("/api/admin/services", adminServiceRoutes);
@@ -63,13 +66,13 @@ app.use("/api/admin/pillars", adminPillarRoutes);
 
 
 app.use("/api/footer", footerRoutes);
+app.use("/api/about", aboutRoutes);
+app.use("/api/contact", contactRoutes);
 app.use("/api/admin/footer", adminFooterRoutes);
 
 app.use("/uploads", express.static(path.join(process.cwd(), "uploads")));
 
 app.use("/api/admin/upload", adminUploadRoutes);
-
-
 app.get("/api/health", (req, res) => {
   res.json({ success: true, message: "Property Treat API is running." });
 });

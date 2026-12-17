@@ -8,32 +8,43 @@ const enquirySchema = new mongoose.Schema(
       required: true,
       trim: true,
     },
-
     email: {
       type: String,
       required: true,
       trim: true,
       lowercase: true,
     },
-
-    phone: String,
-    propertyType: {
+    phone: {
       type: String,
-      enum: ["residential", "commercial", "other"],
-      default: "other",
+      default: "",
+      trim: true,
     },
-
-    service: String,
-    subject: String,
-    message: String,
-
+    service: {
+      type: String,
+      default: "",
+      trim: true,
+    },
+    subject: {
+      type: String,
+      required: true,
+      trim: true,
+    },
+    message: {
+      type: String,
+      required: true,
+      trim: true,
+    },
     status: {
       type: String,
-      enum: ["new", "contacted", "in-progress", "completed", "closed"],
+      enum: ["new", "contacted", "follow-up", "completed"],
       default: "new",
     },
   },
   { timestamps: true }
 );
 
-export default mongoose.model("Enquiry", enquirySchema);
+const Enquiry =
+  mongoose.models.Enquiry ||
+  mongoose.model("Enquiry", enquirySchema);
+
+export default Enquiry;
