@@ -26,14 +26,15 @@ const enquirySchema = new mongoose.Schema(
     },
     subject: {
       type: String,
-      required: true,
+      required: false, default: "",
       trim: true,
     },
     message: {
       type: String,
-      required: true,
+      required: false, default: "",
       trim: true,
     },
+    additionalFields: { type: Map, of: String, default: {} },
     status: {
       type: String,
       enum: ["new", "contacted", "follow-up", "completed"],

@@ -5,7 +5,7 @@ import {
   updateAbout,
 } from "../controllers/aboutController.js";
 
-import { requireAdmin } from "../middleware/requireAdmin.js";
+import { protectAdmin } from "../middleware/adminAuth.js";
 
 const router = express.Router();
 
@@ -13,7 +13,7 @@ const router = express.Router();
 router.get("/", getAbout);
 
 // Admin
-router.get("/admin", requireAdmin, getAdminAbout);
-router.put("/admin", requireAdmin, updateAbout);
+router.get("/admin", protectAdmin, getAdminAbout);
+router.put("/admin", protectAdmin, updateAbout);
 
 export default router;

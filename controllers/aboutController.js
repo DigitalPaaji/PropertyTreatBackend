@@ -24,65 +24,26 @@ const flattenObject = (obj, prefix = "", result = {}) => {
   return result;
 };
 
-// PUBLIC: Fetch published About page
 export const getAbout = async (req, res) => {
   try {
-    const about = await About.findOne({
-      key: "main",
-      enabled: true,
-    }).lean();
-
-    if (!about) {
-      return res.status(404).json({
-        success: false,
-        message: "About page content not found.",
-        data: null,
-      });
-    }
-
-    return res.status(200).json({
-      success: true,
-      data: about,
-    });
+    const about = await About.findOne({ key: "main" }).lean();
+    const data = about?.enabled === false ? { enabled: false } : about;
+    res.json({ success: true, data });
   } catch (error) {
     console.error("Get About Error:", error);
-
-    return res.status(500).json({
-      success: false,
-      message: "Unable to fetch About page content.",
-    });
+    res.status(500).json({ success: false, message: "Unable to fetch About page content." });
   }
 };
 
-// ADMIN: Fetch all About content, including disabled content
 export const getAdminAbout = async (req, res) => {
   try {
-    const about = await About.findOne({
-      key: "main",
-    }).lean();
-
-    if (!about) {
-      return res.status(404).json({
-        success: false,
-        message: "About page content not found.",
-        data: null,
-      });
-    }
-
-    return res.status(200).json({
-      success: true,
-      data: about,
-    });
+    const about = await About.findOne({ key: "main" }).lean();
+    res.json({ success: true, data: about });
   } catch (error) {
     console.error("Get Admin About Error:", error);
-
-    return res.status(500).json({
-      success: false,
-      message: "Unable to fetch About page content.",
-    });
+    res.status(500).json({ success: false, message: "Unable to fetch About page content." });
   }
 };
-
 // ADMIN: Update About content
 export const updateAbout = async (req, res) => {
   try {

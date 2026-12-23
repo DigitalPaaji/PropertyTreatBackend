@@ -4,6 +4,7 @@ import mongoose from "mongoose";
 const imageSectionSchema = new mongoose.Schema(
   {
     eyebrow: { type: String, default: "" },
+    title: { type: String, default: "" },
     heading: { type: String, default: "" },
     description: { type: String, default: "" },
 

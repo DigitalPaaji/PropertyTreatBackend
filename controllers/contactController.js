@@ -109,11 +109,7 @@ export const getContact = async (req, res) => {
     const contact = await getContactDocument();
 
     if (!contact.isPublished) {
-      return sendError(
-        res,
-        404,
-        "Contact page is currently unavailable."
-      );
+return res.json({ success: true, data: { isPublished: false } });
     }
 
     return res.status(200).json({
@@ -161,6 +157,7 @@ export const getAdminContact = async (req, res) => {
 // ==========================================
 
 export const updateContact = async (req, res) => {
+  
   try {
     const data = req.body || {};
 
@@ -251,7 +248,7 @@ export const updateContact = async (req, res) => {
     }
 
     // Do not allow the admin payload to change the document key.
-    const { key, _id, __v, ...updateData } = data;
+   const { key, _id, __v, createdAt, updatedAt, ...updateData } = data;
 
     const contact = await Contact.findOneAndUpdate(
       { key: "main" },
@@ -348,13 +345,9 @@ export const createEnquiry = async (req, res) => {
     const message = String(body.message || "").trim();
 
     // These fields are required by the standard Enquiry model.
-    if (!name || !email || !subject || !message) {
-      return sendError(
-        res,
-        400,
-        "Name, email, subject and message are required."
-      );
-    }
+if (!name || !email) {
+  return sendError(res, 400, "Name and email are required.");
+}
 
     if (!EMAIL_REGEX.test(email)) {
       return sendError(

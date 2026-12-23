@@ -1,4 +1,3 @@
-
 import mongoose from "mongoose";
 
 const contactFieldSchema = new mongoose.Schema(
@@ -39,7 +38,7 @@ const contactFieldSchema = new mongoose.Schema(
       default: 0,
     },
   },
-  { _id: true }
+  { _id: true },
 );
 
 const socialLinkSchema = new mongoose.Schema(
@@ -64,7 +63,7 @@ const socialLinkSchema = new mongoose.Schema(
       default: true,
     },
   },
-  { _id: true }
+  { _id: true },
 );
 
 const contactSchema = new mongoose.Schema(
@@ -76,12 +75,36 @@ const contactSchema = new mongoose.Schema(
       immutable: true,
     },
 
+    socialHeading: { type: String, default: "" },
+    testimonials: {
+      enabled: { type: Boolean, default: true },
+      title: { type: String, default: "" },
+      subtitle: { type: String, default: "" },
+      description: { type: String, default: "" },
+      badgeTitle: { type: String, default: "" },
+      badgeText: { type: String, default: "" },
+      items: {
+        type: [
+          {
+            name: String,
+            role: String,
+            service: String,
+            review: String,
+            rating: { type: Number, min: 1, max: 5, default: 5 },
+            enabled: { type: Boolean, default: true },
+          },
+        ],
+        default: [],
+      },
+    },
+
     // Banner
     banner: {
       eyebrow: {
         type: String,
         default: "PROPERTY TREAT CANADA",
       },
+      sideText: { type: String, default: "" },
       title: {
         type: String,
         default: "Contact Us.",
@@ -123,6 +146,11 @@ const contactSchema = new mongoose.Schema(
         type: String,
         default: "",
       },
+      hoursLabel: { type: String, default: "" },
+      emailLabel: { type: String, default: "" },
+      locationLabel: { type: String, default: "" },
+
+      phoneLabel: { type: String, default: "" },
       email: {
         type: String,
         default: "",
@@ -182,11 +210,10 @@ const contactSchema = new mongoose.Schema(
       default: true,
     },
   },
-  { timestamps: true }
+  { timestamps: true },
 );
 
 const Contact =
-  mongoose.models.Contact ||
-  mongoose.model("Contact", contactSchema);
+  mongoose.models.Contact || mongoose.model("Contact", contactSchema);
 
 export default Contact;
